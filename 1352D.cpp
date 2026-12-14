@@ -37,47 +37,26 @@ void solve() {
     cin>>n;
     vi a(n);
     rep(i,n) cin>>a[i];
-    vi p(n),s(n);
-    p[0]=a[0];
-    s[0]=a[n-1];
-    rep(i,n-1) p[i+1]=p[i]+a[i+1];
-    for(int i=n-2;i>=0;i--) s[n-1-i]=s[n-2-i]+a[i];
-    //i stores the last index at which Alice ate
-    int alice=a[0],bob=0,move=1,i=0,j=-1,a_l=a[0],b_l=0;
-    while(i+j+2<n){
-        if(move%2==0){
-            move+=1;
-            int idx=upper_bound(p.begin()+i+1,p.end()-j-1,p[i]+b_l)-p.begin();
-            if (idx<n-1-j){
-                alice=p[idx];
-                a_l=alice-p[i];
-                i=idx;
+    int l=0,r=n-1;
+    int alice=0,bob=0,last_eat=0,moves = 0;
+    while (l<=r){
+        int cur = 0;
+        if (moves%2==0){
+            while(l<=r && cur<=last_eat) {
+                cur+=a[l++];
             }
-            else{
-                alice=p[idx-1];
-                break;
+            alice+=cur;
+        } else{ 
+            while (l<=r && cur<=last_eat) {
+                cur+=a[r--];
             }
+            bob+=cur;
         }
-        else{
-            move+=1;
-            int idx;
-            if(j==-1) idx=upper_bound(s.begin()+j+1,s.end()-i-1,a_l)-s.begin();
-            else idx=upper_bound(s.begin()+j+1,s.end()-i-1,s[j]+a_l)-s.begin();
-            if (idx<n-1-i){
-                bob=s[idx];
-                if(b_l==0) b_l=bob;
-                else b_l=bob-s[j];
-                j=idx;
-            }
-            else{
-                bob=s[idx-1];
-                break;
-            }
-        }
+        last_eat=cur;
+        moves++;
     }
-    cout<<move<<" "<<alice<<" "<<bob<<"\n";
+    cout<<moves<<" "<<alice<<" "<<bob<<"\n";
 }
-
 signed main() {
     fast_io
     int t;
