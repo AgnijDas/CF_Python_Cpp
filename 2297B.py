@@ -1,0 +1,27 @@
+t=int(input())
+for i in range(t):
+    a,b=map(int,input().split())
+    if(a==b):
+        print(-1)
+    elif(a+b)%2==1:
+        print(2)
+    else:
+        a,b=max(a,b),min(a,b)
+        c=a
+        j=2
+        while(j*j<=a):
+            if(a%j==0):
+                if(b%j!=0):
+                    c=min(c,j)
+                if(b%(a//j)!=0):
+                    c=min(c,a//j)
+            j+=1
+        j=1
+        while(j*j<=b):
+            if(b%j==0):
+                if(a%j!=0):
+                    c=min(c,j)
+                if(a%(b//j)!=0):
+                    c=min(c,b//j)
+            j+=1
+        print(c)
